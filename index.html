@@ -1,633 +1,240 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>NOVEMBER Platform</title>
-<!-- 1. CSS goes inside <style> in the <head> -->
-<style>
-:root {
---bg: #0f172a;
---card: #1e293b;
---text: #f8fafc;
---muted: #94a3b8;
---accent: #38bdf8;
---accent-dark: #0284c7;
---border: #334155;
---pinned: #f59e0b;
-}
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.5;
-  padding-bottom: 48px;
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 24px;
-  background: var(--card);
-  border-bottom: 1px solid var(--border);
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-header h1 {
-  font-size: 1.25rem;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-}
-
-#kstClock {
-  font-size: 0.9rem;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-nav {
-  display: flex;
-  gap: 8px;
-  padding: 12px 24px;
-  background: #0b1120;
-  border-bottom: 1px solid var(--border);
-  overflow-x: auto;
-}
-
-nav button {
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid transparent;
-  padding: 8px 14px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-nav button.active {
-  background: var(--card);
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-main {
-  max-width: 1000px;
-  margin: 24px auto;
-  padding: 0 20px;
-}
-
-.section {
-  display: none;
-}
-
-.section.active {
-  display: block;
-}
-
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px;
-  margin-bottom: 20px;
-}
-
-.card h2 {
-  font-size: 1.05rem;
-  margin-bottom: 12px;
-  color: var(--text);
-}
-
-.stat-value {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--accent);
-}
-
-.stat-label {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.btn-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 12px;
-}
-
-button.primary {
-  background: var(--accent-dark);
-  color: #fff;
-  border: none;
-  padding: 10px 16px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-button.secondary {
-  background: #334155;
-  color: var(--text);
-  border: none;
-  padding: 10px 16px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 500;
-}
-
-input, textarea, select {
-  width: 100%;
-  padding: 10px 12px;
-  margin-top: 6px;
-  margin-bottom: 12px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: #0f172a;
-  color: var(--text);
-}
-
-label {
-  font-size: 0.85rem;
-  color: var(--muted);
-  display: block;
-}
-
-.checkbox-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.checkbox-row input {
-  width: auto;
-  margin: 0;
-}
-
-.table-wrap {
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.85rem;
-}
-
-th, td {
-  text-align: left;
-  padding: 10px 8px;
-  border-bottom: 1px solid var(--border);
-  white-space: nowrap;
-}
-
-th {
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.notice-item {
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 14px;
-  margin-bottom: 12px;
-  background: #0f172a;
-}
-
-.notice-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 6px;
-  gap: 8px;
-}
-
-.notice-meta {
-  margin-top: 8px;
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-
-.badge {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  background: #334155;
-  color: var(--text);
-  margin-left: 6px;
-}
-
-.badge.pinned {
-  background: var(--pinned);
-  color: #0f172a;
-  font-weight: 700;
-}
-
-#toast {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background: var(--accent-dark);
-  color: #fff;
-  padding: 12px 18px;
-  border-radius: 8px;
-  display: none;
-  font-weight: 600;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-}
-</style>
-</head>
-<!-- 2. HTML layout goes inside the <body> -->
-<body>
-<header>
-<h1>NOVEMBER</h1>
-<div id="kstClock">Loading KST...</div>
-</header>
-<nav>
-<button class="active" data-tab="dashboard">Dashboard</button>
-<button data-tab="attendance">Attendance</button>
-<button data-tab="notices">Notices</button>
-<button data-tab="users">Users</button>
-<button data-tab="admin">Admin Config</button>
-</nav>
-<main>
-<!-- Dashboard -->
-<section id="dashboard" class="section active">
-<div class="grid-3">
-<div class="card">
-<div class="stat-label">Total Users</div>
-<div class="stat-value" id="statUsers">0</div>
-</div>
-<div class="card">
-<div class="stat-label">Attendance Logs</div>
-<div class="stat-value" id="statAttendance">0</div>
-</div>
-<div class="card">
-<div class="stat-label">Active Notices</div>
-<div class="stat-value" id="statNotices">0</div>
-</div>
-</div>
-  &lt;div class="card"&gt;
-    &lt;h2&gt;Quick Attendance&lt;/h2&gt;
-    &lt;label for="quickNote"&gt;Optional Note&lt;/label&gt;
-    &lt;input id="quickNote" type="text" placeholder="e.g. Working remotely, late arrival..." /&gt;
-    &lt;div class="btn-row"&gt;
-      &lt;button class="primary" onclick="logAttendance('Clock In')"&gt;Clock In&lt;/button&gt;
-      &lt;button class="secondary" onclick="logAttendance('Break Start')"&gt;Break Start&lt;/button&gt;
-      &lt;button class="secondary" onclick="logAttendance('Break End')"&gt;Break End&lt;/button&gt;
-      &lt;button class="primary" onclick="logAttendance('Clock Out')"&gt;Clock Out&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/section&gt;
-
-&lt;!-- Attendance --&gt;
-&lt;section id="attendance" class="section"&gt;
-  &lt;div class="card"&gt;
-    &lt;h2&gt;Attendance Records&lt;/h2&gt;
-    &lt;div class="table-wrap"&gt;
-      &lt;table&gt;
-        &lt;thead&gt;
-          &lt;tr&gt;
-            &lt;th&gt;Record ID&lt;/th&gt;
-            &lt;th&gt;Employee ID&lt;/th&gt;
-            &lt;th&gt;Date (KST)&lt;/th&gt;
-            &lt;th&gt;Event&lt;/th&gt;
-            &lt;th&gt;UTC Timestamp&lt;/th&gt;
-            &lt;th&gt;KST Timestamp&lt;/th&gt;
-            &lt;th&gt;Notes&lt;/th&gt;
-            &lt;th&gt;Preserved&lt;/th&gt;
-          &lt;/tr&gt;
-        &lt;/thead&gt;
-        &lt;tbody id="attendanceBody"&gt;&lt;/tbody&gt;
-      &lt;/table&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/section&gt;
-
-&lt;!-- Notices --&gt;
-&lt;section id="notices" class="section"&gt;
-  &lt;div class="card"&gt;
-    &lt;h2&gt;Publish Notice (45-Day Default Expiry)&lt;/h2&gt;
-    &lt;form id="noticeForm"&gt;
-      &lt;label for="noticeTitle"&gt;Title&lt;/label&gt;
-      &lt;input id="noticeTitle" type="text" required placeholder="Notice title" /&gt;
-      &lt;label for="noticeBody"&gt;Message&lt;/label&gt;
-      &lt;textarea id="noticeBody" rows="3" required placeholder="Write the announcement..."&gt;&lt;/textarea&gt;
-      &lt;label for="noticeRole"&gt;Target Role&lt;/label&gt;
-      &lt;select id="noticeRole"&gt;
-        &lt;option value="All"&gt;All&lt;/option&gt;
-        &lt;option value="Admin"&gt;Admin&lt;/option&gt;
-        &lt;option value="Employee"&gt;Employee&lt;/option&gt;
-      &lt;/select&gt;
-      &lt;div class="checkbox-row"&gt;
-        &lt;input id="noticePinned" type="checkbox" /&gt;
-        &lt;label for="noticePinned"&gt;Pin this notice&lt;/label&gt;
-      &lt;/div&gt;
-      &lt;button class="primary" type="submit"&gt;Publish Notice&lt;/button&gt;
-    &lt;/form&gt;
-  &lt;/div&gt;
-  &lt;div class="card"&gt;
-    &lt;h2&gt;Notices Board&lt;/h2&gt;
-    &lt;div id="noticesList"&gt;&lt;/div&gt;
-  &lt;/div&gt;
-&lt;/section&gt;
-
-&lt;!-- Users --&gt;
-&lt;section id="users" class="section"&gt;
-  &lt;div class="card"&gt;
-    &lt;h2&gt;Add User&lt;/h2&gt;
-    &lt;form id="userForm"&gt;
-      &lt;label for="userName"&gt;Full Name&lt;/label&gt;
-      &lt;input id="userName" type="text" required placeholder="Full name" /&gt;
-      &lt;label for="userEmail"&gt;Email&lt;/label&gt;
-      &lt;input id="userEmail" type="email" required placeholder="user@example.com" /&gt;
-      &lt;label for="userDept"&gt;Department&lt;/label&gt;
-      &lt;input id="userDept" type="text" required placeholder="e.g. Operations" /&gt;
-      &lt;label for="userRole"&gt;Role&lt;/label&gt;
-      &lt;select id="userRole"&gt;
-        &lt;option value="Employee"&gt;Employee&lt;/option&gt;
-        &lt;option value="Admin"&gt;Admin&lt;/option&gt;
-      &lt;/select&gt;
-      &lt;button class="primary" type="submit"&gt;Add User&lt;/button&gt;
-    &lt;/form&gt;
-  &lt;/div&gt;
-  &lt;div class="card"&gt;
-    &lt;h2&gt;Directory&lt;/h2&gt;
-    &lt;div class="table-wrap"&gt;
-      &lt;table&gt;
-        &lt;thead&gt;
-          &lt;tr&gt;
-            &lt;th&gt;Employee ID&lt;/th&gt;
-            &lt;th&gt;Name&lt;/th&gt;
-            &lt;th&gt;Email&lt;/th&gt;
-            &lt;th&gt;Role&lt;/th&gt;
-            &lt;th&gt;Department&lt;/th&gt;
-            &lt;th&gt;Status&lt;/th&gt;
-          &lt;/tr&gt;
-        &lt;/thead&gt;
-        &lt;tbody id="usersBody"&gt;&lt;/tbody&gt;
-      &lt;/table&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/section&gt;
-
-&lt;!-- Admin Config --&gt;
-&lt;section id="admin" class="section"&gt;
-  &lt;div class="card"&gt;
-    &lt;h2&gt;Admin Configuration &amp; Export&lt;/h2&gt;
-    &lt;p style="color: var(--muted); margin-bottom: 12px;"&gt;
-      Export attendance records to CSV or reset local demo storage.
-    &lt;/p&gt;
-    &lt;div class="btn-row"&gt;
-      &lt;button class="primary" onclick="exportAttendanceCSV()"&gt;Export Attendance CSV&lt;/button&gt;
-      &lt;button class="secondary" onclick="resetStorage()"&gt;Reset Local Data&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/section&gt;
-</main>
-<div id="toast"></div>
-<!-- 3. JavaScript goes inside <script> near the bottom of <body> -->
-<script>
-const STORAGE_KEY = "november_platform_state_v1";
-const DEFAULT_STATE = {
-  currentUser: "ADM-001",
-  users: [
-    {
-      employeeId: "ADM-001",
-      fullName: "NOVEMBER",
-      email: "snischal157@gmail.com",
-      authMethod: "Google OAuth (Primary Admin)",
-      role: "Admin",
-      department: "Administration",
-      status: "Active",
-      createdAtKst: "2026-12-23 12:04",
-      driveFolderLink: "",
-      permissions: "ALL (User Management, Attendance, Notices, Admin Config)"
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="description" content="NOVEMBER is a simple staff workspace for attendance, announcements, and team records.">
+  <title>NOVEMBER — Staff Workspace</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0f18;
+      --surface: #111a27;
+      --surface-raised: #192536;
+      --border: #27364a;
+      --text: #f2f6fc;
+      --muted: #9aa9bd;
+      --accent: #70e0c7;
+      --accent-strong: #4acbb2;
+      --blue: #8db9ff;
+      --danger: #ff8989;
+      --radius: 18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
     }
-  ],
-  attendance: [],
-  notices: []
-};
+    *, *::before, *::after { box-sizing: border-box; }
+    body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--bg); color: var(--text); }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+    .hidden { display: none !important; }
+    .login-screen { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 50% 0%, #18354a 0%, var(--bg) 64%); }
+    .login-card { width: min(100%, 430px); padding: clamp(24px, 6vw, 40px); background: var(--surface); border: 1px solid var(--border); border-radius: 24px; box-shadow: 0 28px 80px #0005; }
+    .brand-mark { display: inline-grid; width: 44px; height: 44px; place-items: center; border-radius: 14px; background: #153b3b; color: var(--accent); font-size: 1.15rem; font-weight: 800; }
+    .login-card h1 { margin: 20px 0 6px; font-size: 1.85rem; letter-spacing: .1em; }
+    .login-card > p, .muted { color: var(--muted); }
+    .login-card > p { margin: 0 0 25px; }
+    .demo-hint { margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: #0b1525; color: var(--muted); font-size: .85rem; line-height: 1.6; }
+    .error { min-height: 1.3em; margin: 0 0 12px; color: var(--danger); font-size: .9rem; }
+    label { display: block; margin: 0 0 7px; color: var(--muted); font-size: .88rem; }
+    input, select, textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--border); border-radius: 11px; background: #0b1525; color: var(--text); }
+    input, select { margin-bottom: 16px; }
+    textarea { min-height: 100px; resize: vertical; }
+    .app-shell { min-height: 100vh; }
+    .topbar { position: sticky; z-index: 5; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px clamp(16px, 4vw, 48px); background: #0b1120ed; border-bottom: 1px solid var(--border); backdrop-filter: blur(14px); }
+    .wordmark { display: flex; align-items: center; gap: 12px; }
+    .wordmark .brand-mark { width: 38px; height: 38px; border-radius: 12px; }
+    .wordmark strong { letter-spacing: .12em; }
+    .wordmark span:last-child { display: block; color: var(--muted); font-size: .76rem; letter-spacing: 0; }
+    .top-actions { display: flex; align-items: center; gap: 14px; }
+    .clock { color: var(--muted); font-size: .86rem; font-variant-numeric: tabular-nums; text-align: right; }
+    .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); max-width: 1440px; min-height: calc(100vh - 67px); margin: auto; }
+    aside { padding: 26px 16px; border-right: 1px solid var(--border); }
+    .nav-label { margin: 0 12px 12px; color: #71849e; font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .nav-list { display: grid; gap: 6px; }
+    .nav-button { display: flex; width: 100%; align-items: center; gap: 11px; padding: 11px 12px; border: 1px solid transparent; border-radius: 11px; background: transparent; color: var(--muted); text-align: left; }
+    .nav-button:hover { background: var(--surface); color: var(--text); }
+    .nav-button.active { border-color: #284448; background: #142c32; color: var(--accent); }
+    .nav-icon { width: 20px; text-align: center; }
+    .sidebar-note { margin: 34px 8px 0; padding: 14px; border: 1px solid var(--border); border-radius: 14px; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+    .sidebar-note strong { display: block; margin-bottom: 5px; color: var(--text); }
+    main { width: 100%; max-width: 1120px; padding: clamp(22px, 4vw, 44px); }
+    .page { display: none; }
+    .page.active { display: block; animation: appear .2s ease-out; }
+    @keyframes appear { from { opacity: .5; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 25px; }
+    .eyebrow { margin: 0 0 6px; color: var(--accent); font-size: .76rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1, h2, h3, p { overflow-wrap: anywhere; }
+    .page-heading h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.35rem); letter-spacing: -.04em; }
+    .page-heading p { margin: 7px 0 0; color: var(--muted); }
+    .grid { display: grid; gap: 16px; }
+    .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 18px; }
+    .two-col { grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); }
+    .card { min-width: 0; padding: 21px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+    .stat-card { position: relative; overflow: hidden; }
+    .stat-card::after { position: absolute; right: -15px; bottom: -38px; width: 100px; height: 100px; border: 1px solid #67d5c21a; border-radius: 50%; content: ""; }
+    .stat-label { color: var(--muted); font-size: .9rem; }
+    .stat-value { margin-top: 11px; font-size: 2rem; font-weight: 750; letter-spacing: -.04em; }
+    .stat-caption { margin-top: 4px; color: #7f91a9; font-size: .8rem; }
+    .card-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+    .card-heading h2, .card h2 { margin: 0; font-size: 1.05rem; }
+    .card > h2 { margin-bottom: 17px; }
+    .btn { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 8px; padding: 9px 14px; border: 1px solid transparent; border-radius: 10px; background: var(--accent-strong); color: #071a19; font-weight: 750; transition: filter .15s, transform .15s; }
+    .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn.secondary { border-color: var(--border); background: var(--surface-raised); color: var(--text); }
+    .btn.ghost { min-height: 36px; padding: 7px 11px; background: transparent; color: var(--muted); }
+    .btn.full { width: 100%; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 15px; }
+    .quick-note { margin-top: 16px; }
+    .quick-note input { margin: 0; }
+    .empty { padding: 24px 12px; color: var(--muted); text-align: center; }
+    .notice { padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .notice:last-child { padding-bottom: 0; border-bottom: 0; }
+    .notice:first-child { padding-top: 0; }
+    .notice-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .notice h3 { margin: 0; font-size: .97rem; }
+    .notice p { margin: 7px 0; color: #c3cede; white-space: pre-wrap; }
+    .notice-meta { color: var(--muted); font-size: .78rem; }
+    .pill { display: inline-block; padding: 3px 8px; border-radius: 999px; background: #23354c; color: #c5d8f0; font-size: .73rem; white-space: nowrap; }
+    .pill.pin { background: #443817; color: #f5d981; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { color: var(--muted); font-size: .76rem; font-weight: 650; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .status { color: var(--accent); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .form-grid .span-2 { grid-column: 1 / -1; }
+    .check-row { display: flex; align-items: center; gap: 9px; margin: 0 0 15px; color: var(--muted); font-size: .88rem; }
+    .check-row input { width: auto; margin: 0; accent-color: var(--accent-strong); }
+    .toast { position: fixed; z-index: 10; right: 22px; bottom: 22px; max-width: min(400px, calc(100vw - 44px)); padding: 13px 17px; border: 1px solid #42766f; border-radius: 12px; background: #173b37; color: #e6fff8; box-shadow: 0 12px 32px #0005; }
+    .mobile-nav { display: none; }
+    footer { margin-top: 30px; color: #71849e; font-size: .78rem; text-align: center; }
 
-let state = loadState();
+    /* Polished workspace surfaces and clear interaction states. */
+    body { background: radial-gradient(ellipse at 70% -15%, #17263a 0, transparent 42%), var(--bg); }
+    .login-screen { background: radial-gradient(ellipse at 50% 0%, #173c43 0%, #0c1823 42%, var(--bg) 76%); }
+    .login-card { border-color: #2a4050; box-shadow: 0 28px 90px #0007; }
+    .brand-mark { box-shadow: inset 0 0 0 1px #70e0c733; }
+    .topbar { border-color: #26364a; }
+    .layout { background: linear-gradient(115deg, #0c1420aa, transparent 55%); }
+    aside { border-color: #233247; }
+    .nav-button { transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease; }
+    .nav-button:hover { transform: translateX(2px); }
+    .nav-button.active { box-shadow: inset 3px 0 0 var(--accent); }
+    .card { border-color: #26374c; box-shadow: 0 8px 24px #00000012; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+    .card:hover { border-color: #38516a; box-shadow: 0 12px 30px #00000020; }
+    .stat-card { background: linear-gradient(145deg, #152235, #111a27 75%); }
+    .btn { box-shadow: 0 5px 16px #31b9a41c; }
+    .btn.secondary { box-shadow: none; }
+    .btn:active { transform: translateY(0); }
+    input, select, textarea { border-color: #2a3b51; transition: border-color .18s ease, box-shadow .18s ease; }
+    input:hover, select:hover, textarea:hover { border-color: #3a5069; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent-strong); box-shadow: 0 0 0 3px #4acbb21c; outline: none; }
+    .notice { transition: border-color .18s ease; }
+    .pill { background: #1d3043; }
+    .mobile-nav { box-shadow: 0 -10px 30px #0003; }
+    @media (max-width: 800px) { .nav-button:hover { transform: none; } }
 
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : structuredClone(DEFAULT_STATE);
-  } catch {
-    return structuredClone(DEFAULT_STATE);
-  }
-}
+    @media (max-width: 800px) {
+      .layout { display: block; padding-bottom: 74px; }
+      aside { display: none; }
+      main { margin: auto; }
+      .mobile-nav { position: fixed; z-index: 6; right: 0; bottom: 0; left: 0; display: flex; justify-content: space-around; gap: 4px; padding: 8px 8px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: #0b1120f5; backdrop-filter: blur(14px); }
+      .mobile-nav .nav-button { flex: 1; flex-direction: column; gap: 3px; justify-content: center; padding: 7px 3px; font-size: .68rem; text-align: center; }
+      .mobile-nav .nav-icon { font-size: 1.05rem; }
+    }
+    @media (max-width: 600px) {
+      .topbar { padding: 11px 15px; }
+      .clock { max-width: 145px; font-size: .72rem; }
+      .top-actions { gap: 8px; }
+      .top-actions .btn { padding: 8px 10px; font-size: .82rem; }
+      main { padding: 25px 16px; }
+      .stats-grid { grid-template-columns: 1fr; gap: 10px; }
+      .stat-card { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 15px 17px; }
+      .stat-value { grid-column: 2; grid-row: 1 / span 2; margin: 0 8px 0 0; }
+      .stat-caption { grid-column: 1; }
+      .two-col { grid-template-columns: 1fr; }
+      .page-heading { align-items: flex-start; flex-direction: column; }
+      .card { padding: 17px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .span-2 { grid-column: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <section class="login-screen" id="loginScreen" aria-labelledby="loginTitle">
+    <div class="login-card">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <h1 id="loginTitle">NOVEMBER</h1>
+      <p>Your team workspace, all in one place.</p>
+      <form id="loginForm">
+        <label for="loginUsername">Username</label>
+        <input id="loginUsername" name="username" autocomplete="username" placeholder="admin" required>
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+        <p class="error" id="loginError" role="alert" aria-live="polite"></p>
+        <button class="btn full" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="demo-hint">Admin: <strong>admin</strong> / <strong>admin</strong><br>Employee: <strong>nischal0255a</strong> / <strong>employee123</strong><br>This local demo stores account details in this browser; it is not secure authentication.</div>
+    </div>
+  </section>
 
-function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  renderAll();
-}
+  <div class="app-shell hidden" id="appShell">
+    <header class="topbar">
+      <div class="wordmark"><span class="brand-mark" aria-hidden="true">N</span><strong>NOVEMBER<span>TEAM WORKSPACE</span></strong></div>
+      <div class="top-actions"><div class="clock" id="clock" aria-live="off"></div><button class="btn secondary" id="logoutButton" type="button">Sign out</button></div>
+    </header>
+    <div class="layout">
+      <aside>
+        <p class="nav-label">Workspace</p>
+        <nav class="nav-list" aria-label="Main navigation" data-navigation>
+          <button class="nav-button active" data-page="dashboard"><span class="nav-icon">⌂</span>Overview</button>
+          <button class="nav-button" data-page="attendance"><span class="nav-icon">◷</span>Attendance</button>
+          <button class="nav-button" data-page="notices"><span class="nav-icon">▤</span>Announcements</button>
+          <button class="nav-button" data-page="team" data-admin-only><span class="nav-icon">♧</span>Team directory</button>
+          <button class="nav-button" data-page="settings" data-admin-only><span class="nav-icon">⚙</span>Data &amp; settings</button>
+        </nav>
+        <div class="sidebar-note"><strong>Made for your team</strong>Keep track of the day, share updates, and find your people.</div>
+      </aside>
+      <main>
+        <section class="page active" id="dashboard" aria-labelledby="dashboardTitle">
+          <div class="page-heading"><div><p class="eyebrow">Your workspace</p><h1 id="dashboardTitle">Good to see you, <span id="welcomeName">Admin</span>.</h1><p>Here’s what’s happening with your team today.</p></div></div>
+          <div class="grid stats-grid">
+            <article class="card stat-card"><div class="stat-label">Team members</div><div class="stat-value" id="statUsers">0</div><div class="stat-caption">People in your directory</div></article>
+            <article class="card stat-card"><div class="stat-label">Attendance entries</div><div class="stat-value" id="statAttendance">0</div><div class="stat-caption">Saved in this browser</div></article>
+            <article class="card stat-card"><div class="stat-label">Announcements</div><div class="stat-value" id="statNotices">0</div><div class="stat-caption">Updates from your team</div></article>
+          </div>
+          <div class="grid two-col">
+            <article class="card">
+              <div class="card-heading"><h2>Quick attendance</h2><span class="pill" id="todayLabel"></span></div>
+              <p class="muted" style="margin:0">Record a workday event. Your time is saved in Korea Standard Time.</p>
+              <div class="quick-note"><label for="quickNote">Optional note</label><input id="quickNote" placeholder="e.g. Working remotely"></div>
+              <div class="btn-row"><button class="btn" data-event="Clock In">Clock in</button><button class="btn secondary" data-event="Break Start">Start break</button><button class="btn secondary" data-event="Break End">End break</button><button class="btn" data-event="Clock Out">Clock out</button></div>
+            </article>
+            <article class="card"><div class="card-heading"><h2>Latest announcements</h2><button class="btn ghost" data-go="notices">View all →</button></div><div id="recentNotices"></div></article>
+          </div>
+          <footer>Demo data is stored locally in this browser.</footer>
+        </section>
 
-function showToast(msg) {
-  const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.style.display = "block";
-  setTimeout(() =&gt; (el.style.display = "none"), 2200);
-}
+        <section class="page" id="attendance" aria-labelledby="attendanceTitle">
+          <div class="page-heading"><div><p class="eyebrow">Your workday</p><h1 id="attendanceTitle">Attendance</h1><p>Review clock-ins, breaks, and notes recorded by your team.</p></div></div>
+          <article class="card"><div class="card-heading"><h2>Attendance records</h2><span class="pill" id="attendanceCount">0 records</span></div><div class="table-wrap"><table><thead><tr><th>Date (KST)</th><th>Team member</th><th>Event</th><th>Time (KST)</th><th>Note</th></tr></thead><tbody id="attendanceBody"></tbody></table></div></article>
+        </section>
 
-function formatKST(date = new Date()) {
-  const opts = {
-    timeZone: "Asia/Seoul",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false
-  };
-  return new Intl.DateTimeFormat("sv-SE", opts).format(date);
-}
+        <section class="page" id="notices" aria-labelledby="noticesTitle">
+          <div class="page-heading"><div><p class="eyebrow">Team updates</p><h1 id="noticesTitle">Announcements</h1><p>Share useful updates with everyone in your workspace.</p></div></div>
+          <div class="grid two-col">
+            <article class="card" data-admin-only><h2>Write an announcement</h2><form id="noticeForm"><label for="noticeTitle">Title</label><input id="noticeTitle" required maxlength="100" placeholder="What’s the update?"><label for="noticeBody">Message</label><textarea id="noticeBody" required maxlength="1200" placeholder="Add the details your team needs..."></textarea><label for="noticeRole">Audience</label><select id="noticeRole"><option>Everyone</option><option>Admins</option><option>Employees</option></select><label class="check-row"><input id="noticePinned" type="checkbox"> Pin this announcement</label><button class="btn" type="submit">Publish announcement</button></form></article>
+            <article class="card"><div class="card-heading"><h2>Notice board</h2><span class="pill" id="noticeCount">0 posts</span></div><div id="noticesList"></div></article>
+          </div>
+        </section>
 
-function formatDateKST(date = new Date()) {
-  return formatKST(date).slice(0, 10);
-}
-
-function updateClock() {
-  document.getElementById("kstClock").textContent = formatKST() + " KST";
-}
-setInterval(updateClock, 1000);
-updateClock();
-
-// Navigation
-document.querySelectorAll("nav button").forEach((btn) =&gt; {
-  btn.addEventListener("click", () =&gt; {
-    document.querySelectorAll("nav button").forEach((b) =&gt; b.classList.remove("active"));
-    document.querySelectorAll(".section").forEach((s) =&gt; s.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById(btn.dataset.tab).classList.add("active");
-  });
-});
-
-// Attendance
-function logAttendance(eventType) {
-  const now = new Date();
-  const noteInput = document.getElementById("quickNote");
-  const record = {
-    recordId: "ATT-" + String(state.attendance.length + 1).padStart(4, "0"),
-    employeeId: state.currentUser,
-    date: formatDateKST(now),
-    eventType,
-    timestampUtc: now.toISOString(),
-    timestampKst: formatKST(now),
-    notes: noteInput ? noteInput.value.trim() : "",
-    preserved: true
-  };
-  state.attendance.unshift(record);
-  if (noteInput) noteInput.value = "";
-  saveState();
-  showToast(`Logged: ${eventType}`);
-}
-
-// Notices
-document.getElementById("noticeForm").addEventListener("submit", (e) =&gt; {
-  e.preventDefault();
-  const now = new Date();
-  const expires = new Date(now.getTime() + 45 * 24 * 60 * 60 * 1000);
-  state.notices.unshift({
-    noticeId: "NTC-" + String(state.notices.length + 1).padStart(4, "0"),
-    title: document.getElementById("noticeTitle").value.trim(),
-    body: document.getElementById("noticeBody").value.trim(),
-    authorId: state.currentUser,
-    targetRole: document.getElementById("noticeRole").value,
-    postedAtKst: formatKST(now),
-    pinned: document.getElementById("noticePinned").checked,
-    expiresAt: formatDateKST(expires)
-  });
-  e.target.reset();
-  saveState();
-  showToast("Notice published");
-});
-
-// Users
-document.getElementById("userForm").addEventListener("submit", (e) =&gt; {
-  e.preventDefault();
-  const role = document.getElementById("userRole").value;
-  const prefix = role === "Admin" ? "ADM" : "EMP";
-  state.users.push({
-    employeeId: `${prefix}-${String(state.users.length + 1).padStart(3, "0")}`,
-    fullName: document.getElementById("userName").value.trim(),
-    email: document.getElementById("userEmail").value.trim(),
-    authMethod: "Google OAuth",
-    role,
-    department: document.getElementById("userDept").value.trim(),
-    status: "Active",
-    createdAtKst: formatKST().slice(0, 16),
-    driveFolderLink: "",
-    permissions: role === "Admin" ? "ALL" : "Attendance, Notices (Read)"
-  });
-  e.target.reset();
-  saveState();
-  showToast("User added");
-});
-
-// CSV Export
-function exportAttendanceCSV() {
-  const headers = [
-    "recordId",
-    "employeeId",
-    "date",
-    "eventType",
-    "timestampUtc",
-    "timestampKst",
-    "notes",
-    "preserved"
-  ];
-  const rows = state.attendance.map((r) =&gt;
-    headers.map((h) =&gt; `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(",")
-  );
-  const csv = [headers.join(","), ...rows].join("\n");
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "november_attendance_" + formatDateKST() + ".csv";
-  a.click();
-  URL.revokeObjectURL(url);
-  showToast("CSV exported");
-}
-
-function resetStorage() {
-  if (confirm("Reset all local NOVEMBER data?")) {
-    localStorage.removeItem(STORAGE_KEY);
-    state = structuredClone(DEFAULT_STATE);
-    renderAll();
-    showToast("Local data reset");
-  }
-}
-
-function renderAll() {
-  document.getElementById("statUsers").textContent = state.users.length;
-  document.getElementById("statAttendance").textContent = state.attendance.length;
-  document.getElementById("statNotices").textContent = state.notices.length;
-
-  document.getElementById("attendanceBody").innerHTML = state.attendance.map((r) =&gt; `
-    &lt;tr&gt;
-      &lt;td&gt;${r.recordId}&lt;/td&gt;
-      &lt;td&gt;${r.employeeId}&lt;/td&gt;
-      &lt;td&gt;${r.date}&lt;/td&gt;
-      &lt;td&gt;${r.eventType}&lt;/td&gt;
-      &lt;td&gt;${r.timestampUtc}&lt;/td&gt;
-      &lt;td&gt;${r.timestampKst}&lt;/td&gt;
-      &lt;td&gt;${r.notes || "-"}&lt;/td&gt;
-      &lt;td&gt;${r.preserved ? "Yes" : "No"}&lt;/td&gt;
-    &lt;/tr&gt;`).join("");
-
-  document.getElementById("noticesList").innerHTML = state.notices.length
-    ? state.notices.map((n) =&gt; `
-      &lt;div class="notice-item"&gt;
-        &lt;div class="notice-header"&gt;
-          <strong>${n.title}</strong>
-          &lt;div&gt;
-            ${n.pinned ? '&lt;span class="badge pinned"&gt;Pinned&lt;/span&gt;' : ""}
-            &lt;span class="badge"&gt;${n.targetRole}&lt;/span&gt;
-          &lt;/div&gt;
-        &lt;/div&gt;
-        &lt;p&gt;${n.body}&lt;/p&gt;
-        &lt;div class="notice-meta"&gt;
-          ${n.noticeId} • Author: ${n.authorId} • Posted: ${n.postedAtKst} KST • Expires: ${n.expiresAt}
-        &lt;/div&gt;
-      &lt;/div&gt;`).join("")
-    : '&lt;p style="color: var(--muted);"&gt;No notices posted yet.&lt;/p&gt;';
-
-  document.getElementById("usersBody").innerHTML = state.users.map((u) =&gt; `
-    &lt;tr&gt;
-      &lt;td&gt;${u.employeeId}&lt;/td&gt;
-      &lt;td&gt;${u.fullName}&lt;/td&gt;
-      &lt;td&gt;${u.email}&lt;/td&gt;
-      &lt;td&gt;${u.role}&lt;/td&gt;
-      &lt;td&gt;${u.department}&lt;/td&gt;
-      &lt;td&gt;${u.status}&lt;/td&gt;
-    &lt;/tr&gt;`).join("");
-}
-
-renderAll();
-</script>
-</body>
-</html>
-
+        <section class="page" id="team" aria-labelledby="teamTitle">
+          <div class="page-heading"><div><p class="eyebrow">The people behind the work</p><h1 id="teamTitle">Team directory</h1><p>Keep your local workspace directory up to date.</p></div></div>
+          <div class="grid two-col">
+            <article class="card" data-admin-only><h2>Add a team member</h2><form id="userForm"><label for="userName">Full name</label><input id="userName" required maxlength="80" placeholder="Jordan Lee"><label for="userEmail">Email</label><input id="userEmail" type="email" required maxlength="120" placeholder="jordan@example.com"><label for="userUsername">Username</label><input id="userUsername" required maxlength="40" autocomplete="off" placeholder="jordanlee"><label for="userPassword">Temporary password</label><input id="userPassword" type="password" required minlength="6" maxlength="80" autocomplete="new-password" placeholder="At least 6 characters"><label for="userDept">Department</label><input id="userDept" required maxlength="80" placeholder="Operations"><label for="userRole">Role</label><select id="userRole"><option>Employee</option><option>Admin</option></select><button class="btn" type="submit">Add to directory</button></form></article>
+            <article class="card"><div class="c
