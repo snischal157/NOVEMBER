@@ -1,22 +1,25 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f6f2e9">
+  <meta name="theme-color" content="#f3f0e8">
   <title>NOVEMBER — Welcome</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --cream: #f6f2e9;
-      --cream-light: #fbf9f4;
-      --ink: #252b29;
-      --muted: #777a72;
-      --green: #263d36;
-      --green-hover: #38564b;
-      --line: #d9d5ca;
-      --gold: #a58a59;
+      --bg-top: #f4f1ea;
+      --bg-bottom: #ebe6db;
+      --ink: #272723;
+      --muted: #4b4a43;
+      --line: #5b5951;
+      --soft-line: #c9c3b6;
+      --btn-dark: #282824;
+      --btn-dark-hover: #3a3a34;
     }
 
     * {
@@ -27,9 +30,9 @@
 
     body {
       min-height: 100vh;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "EB Garamond", Georgia, "Times New Roman", serif;
       color: var(--ink);
-      background: var(--cream);
+      background: linear-gradient(180deg, var(--bg-top) 0%, #f1ede4 58%, var(--bg-bottom) 100%);
       overflow-x: hidden;
     }
 
@@ -41,9 +44,20 @@
       overflow: hidden;
     }
 
+    /* Subtle silk wave backdrop */
+    .bg-waves {
+      position: absolute;
+      inset: auto 0 0 0;
+      width: 100%;
+      height: 38vh;
+      min-height: 240px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
     header {
       width: 100%;
-      padding: 28px 7%;
+      padding: 28px 6%;
       display: flex;
       justify-content: flex-end;
       align-items: center;
@@ -51,14 +65,21 @@
       z-index: 2;
     }
 
-    .brand-name {
-      font-family: Arial, sans-serif;
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-family: "EB Garamond", Georgia, serif;
       font-size: 13px;
       letter-spacing: 5px;
-      font-weight: 600;
-      color: var(--green);
-      padding-bottom: 9px;
-      border-bottom: 1px solid var(--gold);
+      color: var(--ink);
+    }
+
+    .brand-tag::before {
+      content: "";
+      width: 58px;
+      height: 1px;
+      background: var(--line);
     }
 
     main {
@@ -69,14 +90,14 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 20px 22px 110px;
+      padding: 10px 22px 56px;
       position: relative;
-      z-index: 1;
+      z-index: 2;
     }
 
     .logo-area {
-      width: min(390px, 82vw);
-      margin: 0 auto 28px;
+      width: min(320px, 78vw);
+      margin: 0 auto 14px;
     }
 
     .logo-area img {
@@ -84,33 +105,27 @@
       width: 100%;
       height: auto;
       object-fit: contain;
+      /* Blends white/light backgrounds into the cream page */
+      mix-blend-mode: multiply;
     }
 
     h1 {
-      font-size: clamp(29px, 5vw, 42px);
-      font-weight: 400;
-      letter-spacing: 0.5px;
-      margin-bottom: 13px;
-    }
-
-    .subtitle {
-      font-family: Arial, sans-serif;
-      color: var(--muted);
-      font-size: 13px;
-      letter-spacing: 1.1px;
-      line-height: 1.7;
-      margin-bottom: 32px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(34px, 6vw, 48px);
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      color: var(--ink);
+      margin-bottom: 10px;
     }
 
     .divider {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 15px;
-      width: min(260px, 75%);
-      margin: 0 auto 30px;
-      color: var(--gold);
-      font-size: 15px;
+      gap: 12px;
+      width: min(440px, 90%);
+      margin: 0 auto 28px;
+      color: var(--ink);
     }
 
     .divider::before,
@@ -118,160 +133,159 @@
       content: "";
       height: 1px;
       flex: 1;
-      background: var(--line);
+      background: linear-gradient(90deg, transparent, #8b887e);
+    }
+
+    .divider::after {
+      background: linear-gradient(90deg, #8b887e, transparent);
+    }
+
+    .divider-star {
+      font-size: 16px;
+      line-height: 1;
     }
 
     .login-options {
-      width: min(340px, 100%);
+      width: min(430px, 100%);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
     .login-button {
-      min-height: 56px;
-      display: flex;
+      height: 58px;
+      padding: 0 24px;
+      border-radius: 13px;
+      display: grid;
+      grid-template-columns: 28px 1fr 24px;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
       text-decoration: none;
-      font-family: Arial, sans-serif;
-      font-size: 13px;
-      letter-spacing: 1.3px;
-      font-weight: 600;
-      border: 1px solid var(--green);
-      transition: background 0.2s ease, color 0.2s ease,
-                  transform 0.2s ease;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
     .login-button:hover {
       transform: translateY(-2px);
     }
 
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-label {
+      text-align: center;
+    }
+
+    .btn-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      transition: transform 0.2s ease;
+    }
+
+    .login-button:hover .btn-arrow {
+      transform: translateX(3px);
+    }
+
     .owner-button {
-      background: var(--green);
-      color: #fff;
+      background: var(--btn-dark);
+      color: #f7f4ee;
+      border: 1px solid var(--btn-dark);
+      box-shadow: 0 8px 20px rgba(34, 34, 30, 0.14);
     }
 
     .owner-button:hover {
-      background: var(--green-hover);
+      background: var(--btn-dark-hover);
     }
 
     .user-button {
-      background: transparent;
-      color: var(--green);
+      background: rgba(244, 241, 234, 0.72);
+      color: var(--ink);
+      border: 1.2px solid var(--ink);
+      backdrop-filter: blur(2px);
     }
 
     .user-button:hover {
-      background: #ebe7dc;
-    }
-
-    .button-icon {
-      font-size: 17px;
+      background: rgba(255, 255, 255, 0.65);
     }
 
     .help-area {
-      margin-top: 34px;
+      width: min(360px, 86%);
+      margin: 34px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .help-area::before,
+    .help-area::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--line);
+      opacity: 0.7;
     }
 
     .help-link {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
-      color: var(--muted);
+      gap: 8px;
+      color: var(--ink);
       text-decoration: none;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      letter-spacing: 1px;
-      transition: color 0.2s ease;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 18px;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
     }
 
     .help-link:hover {
-      color: var(--green);
+      opacity: 0.7;
     }
 
-    .help-icon {
-      width: 19px;
-      height: 19px;
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-      font-size: 12px;
-    }
-
-    footer {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 95px;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .wave {
-      position: absolute;
-      width: 120%;
-      height: 130px;
-      left: -10%;
-      bottom: -88px;
-      border-radius: 50% 50% 0 0;
-      background: #e9e4d8;
-      transform: rotate(-2deg);
-    }
-
-    .wave-two {
-      bottom: -101px;
-      background: #ddd7c9;
-      transform: rotate(2deg);
-    }
-
-    .footer-note {
-      position: absolute;
-      bottom: 17px;
-      left: 0;
-      width: 100%;
-      z-index: 2;
-      text-align: center;
-      color: #77766d;
-      font-family: Arial, sans-serif;
-      font-size: 9px;
-      letter-spacing: 3px;
+    .help-text {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
     }
 
     @media (max-width: 480px) {
       header {
-        padding: 23px 22px;
+        padding: 22px 20px;
+      }
+
+      .brand-tag {
+        font-size: 11px;
+        letter-spacing: 4px;
+        gap: 12px;
+      }
+
+      .brand-tag::before {
+        width: 40px;
       }
 
       main {
-        padding-top: 5px;
-        padding-bottom: 105px;
+        padding: 4px 20px 44px;
       }
 
       .logo-area {
-        width: min(330px, 82vw);
-        margin-bottom: 25px;
-      }
-
-      h1 {
-        font-size: 31px;
-      }
-
-      .subtitle {
-        font-size: 11px;
-      }
-
-      .login-options {
-        width: min(320px, 100%);
+        width: min(270px, 76vw);
+        margin-bottom: 12px;
       }
 
       .login-button {
-        min-height: 54px;
-        font-size: 12px;
+        height: 54px;
+        padding: 0 18px;
+        font-size: 19px;
+      }
+
+      .help-link {
+        font-size: 16px;
       }
     }
   </style>
@@ -281,58 +295,87 @@
   <div class="page">
 
     <header>
-      <div class="brand-name">NOVEMBER</div>
+      <div class="brand-tag">NOVEMBER</div>
     </header>
 
     <main>
-
       <div class="logo-area">
-        <!-- Replace the filename below with your exact uploaded logo filename -->
+        <!-- Double-check that this filename matches the exact file uploaded to your GitHub repo -->
         <img
           src="./1_20261228_034730_0000.jpg"
-          alt="NOVEMBER — Fall Before Us"
+          alt="NOVEMBER — Fall Before Us, Est 2026"
         >
       </div>
 
       <h1>Choose your Account</h1>
 
-      <p class="subtitle">
-        Welcome to NOVEMBER<br>
-        Your workplace, connected.
-      </p>
-
-      <div class="divider">✦</div>
+      <div class="divider">
+        <span class="divider-star">✦</span>
+      </div>
 
       <div class="login-options">
-
-        <a class="login-button owner-button"
-           href="./login.html?role=owner">
-          <span class="button-icon">♙</span>
-          OWNER / ADMIN LOGIN
+        <a class="login-button owner-button" href="./login.html?role=owner">
+          <span class="btn-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.5L4.5 5.5v6c0 5 3.3 8.5 7.5 10 4.2-1.5 7.5-5 7.5-10v-6L12 2.5z"/>
+              <path d="M8.5 13l1-3.2 2.5 1.8 2.5-1.8 1 3.2z"/>
+            </svg>
+          </span>
+          <span class="btn-label">Login as Owner / Admin</span>
+          <span class="btn-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/>
+              <path d="M13 6l6 6-6 6"/>
+            </svg>
+          </span>
         </a>
 
-        <a class="login-button user-button"
-           href="./login.html?role=user">
-          <span class="button-icon">♧</span>
-          USER LOGIN
+        <a class="login-button user-button" href="./login.html?role=user">
+          <span class="btn-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="7.5" r="4"/>
+              <path d="M4.5 19.5c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z"/>
+            </svg>
+          </span>
+          <span class="btn-label">Login as User</span>
+          <span class="btn-arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/>
+              <path d="M13 6l6 6-6 6"/>
+            </svg>
+          </span>
         </a>
-
       </div>
 
       <div class="help-area">
         <a class="help-link" href="./help.html">
-          <span class="help-icon">?</span>
-          Learn more / Help
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/>
+            <path d="M9.5 9.2a2.5 2.5 0 0 1 4.9.8c0 1.6-2.4 2.1-2.4 3.5"/>
+            <circle cx="12" cy="17" r="0.6" fill="currentColor"/>
+          </svg>
+          <span class="help-text">Learn more / Help</span>
         </a>
       </div>
-
     </main>
 
-    <footer>
-      <div class="wave"></div>
-      <div class="wave wave-two"></div>
-      <div class="footer-note">NOVEMBER · WORKPLACE MANAGEMENT</div>
-    </footer>
+    <!-- Soft silk-like layered wave background -->
+    <svg class="bg-waves" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ded8ca" stop-opacity="0.75"/>
+          <stop offset="50%" stop-color="#ebe6d9" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#dcd5c6" stop-opacity="0.8"/>
+        </linearGradient>
+        <linearGradient id="waveGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#d5cec0" stop-opacity="0.75"/>
+          <stop offset="50%" stop-color="#f2eee4" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="#d2cbbd" stop-opacity="0.8"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,120 C260,30 490,260 820,210 C1120,165 1290,40 1440,80 L1440,360 L0,360 Z" fill="url(#waveGrad1)"/>
+      <path d="M0,210 C220,115 470,295 790,265 C1070,238 1240,110 1440,165 L1440,360 L0,360 Z" fill="url(#waveGrad2)"/>
+    </svg>
 
   </div>
 </body>
